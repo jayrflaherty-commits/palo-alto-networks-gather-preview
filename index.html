@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Palo Alto Networks | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Palo Alto Networks Prisma SASE Marketing · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight Gather produces — designed for the Prisma SASE go-to-market. Understand how IT buyers and CISOs actually evaluate SASE, where Prisma Access wins (and loses), and how to sharpen messaging against Zscaler, Netskope, and Fortinet.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Palo Alto Networks</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: MESSAGING CONCEPT TESTING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>Prisma SASE Messaging Concept Test</h2>
+        <div class="study-tag">Positioning & Value Prop Validation · n=347 · 4 Messaging Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four messaging concepts for Prisma Access and Prisma SD-WAN were evaluated with IT decision-makers and security architects. Respondents engaged in adaptive dialogue that probed initial reactions, credibility, differentiation vs. Zscaler and Netskope, and likelihood to request a demo or evaluation.</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">81%</div><div class="lbl">Top Concept Resonance</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Demo Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">58%</div><div class="lbl">Said "Best Differentiator"</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Messaging Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Demo Request Intent by Concept</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Messaging Barriers (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Sounds like Zscaler</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--mars-red);">43%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Too many acronyms</span><div class="bar-track"><div class="bar-fill" style="width:37%;background:var(--coral);">37%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear TCO benefit</span><div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--gold);">31%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Integration skepticism</span><div class="bar-track"><div class="bar-fill" style="width:26%;background:var(--teal);">26%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Vendor lock-in fear</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--violet);">19%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'single-vendor SASE' message is the strongest thing you have. Every time I stitch together Zscaler + an SD-WAN vendor, I lose six weeks of my life."<div class="v-meta">— CISO, Mid-Market Financial Services, Concept A</div></div>
+      <div class="verbatim">"'AI-powered security' is table stakes at this point. Everybody says that. Tell me what Prisma Access actually does differently at the packet level."<div class="v-meta">— Security Architect, Enterprise Tech, Concept C</div></div>
+      <div class="verbatim">"Concept B made me want to take a meeting. The '90% reduction in MTTR' stat is eye-catching if you can back it up with a peer reference in my vertical."<div class="v-meta">— VP IT Infrastructure, Healthcare, Concept B</div></div>
+      <div class="verbatim">"I already run Palo Alto firewalls. If Prisma Access lets me unify policy across my on-prem and cloud edges without ripping anything out, that's the pitch."<div class="v-meta">— Network Engineer, Enterprise Retail, Concept A</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>SASE Vendor Brand Perception Tracker</h2>
+        <div class="study-tag">Competitive Perception & Equity · n=483 · 7 Vendors Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">IT buyers and CISOs described their relationships with SASE vendors through projective exercises, spontaneous word association, and competitive trade-off scenarios. Palo Alto Networks, Zscaler, Netskope, Fortinet, Cisco, Cloudflare, and Cato Networks were tracked across trust, innovation, and value dimensions.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+47</div><div class="lbl">Prisma Net Trust Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+52</div><div class="lbl">Zscaler Net Trust Score</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">#1</div><div class="lbl">Prisma "Best Platform" Rank</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.8×</div><div class="lbl">Richer vs. Gartner Surveys</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Perceptual Map — SASE Vendor Landscape</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Best-of-Breed</div>
+          <div class="pm-label bottom">Good Enough</div>
+          <div class="pm-label left">Point Product</div>
+          <div class="pm-label right">Platform</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Emotional Territory Ownership</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Brand Momentum — Quarterly Perception Shift (Indexed to 100)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Palo Alto is the brand I trust in a board meeting. When I say we're running Palo Alto, nobody questions the decision. Zscaler requires more explaining."<div class="v-meta">— CISO, Fortune 500 Manufacturing, Spontaneous Association</div></div>
+      <div class="verbatim">"Zscaler owns the 'cloud-native' narrative. But Prisma Access is catching up fast, and the firewall heritage is actually an advantage for hybrid environments."<div class="v-meta">— VP Security, Enterprise SaaS, Competitive Trade-off</div></div>
+      <div class="verbatim">"If Netskope were a person, it'd be the startup kid who's really smart but hasn't been tested in a crisis yet. Palo Alto is the seasoned consultant."<div class="v-meta">— Security Director, Financial Services, Projective Exercise</div></div>
+      <div class="verbatim">"Fortinet is the Honda Civic of SASE — reliable, affordable, not exciting. Palo Alto is the BMW. Zscaler thinks it's the Tesla."<div class="v-meta">— Network Architect, Mid-Market Healthcare, Brand Personification</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: SASE PURCHASE JOURNEY MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>SASE Purchase Occasion & Trigger Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=412 · 1,183 Purchase Occasions Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent SASE evaluation or renewal in dialogue form. Our AI moderator probed on triggers, stakeholder dynamics, evaluation criteria, and decision moments — surfacing 11 distinct purchase triggers, including 3 emergent occasions not present in current sales playbooks.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">11</div><div class="lbl">Purchase Triggers Identified</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">Emergent Trigger Types</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">6.3 mo</div><div class="lbl">Avg. Decision Cycle</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,183</div><div class="lbl">Decision Moments Captured</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Purchase Trigger Heatmap — Frequency × Buyer Role</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Purchase Triggers by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_triggers"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Emergent Opportunity Spaces</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Post-Breach Panic Buy"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Triggered by a peer company's breach making headlines. CISOs suddenly get budget approval they'd been requesting for months. Decision cycle compresses to 3–5 weeks. These buyers are 2.4× more likely to choose a platform vendor. <strong>Prisma SASE wins 61% of these deals today.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "AI Policy Gap"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">CISOs discovering employees using unapproved AI tools. Need state is immediate visibility + control over shadow AI traffic. Current SWG/CASB isn't enough. Prisma Access with AI Access Security has strong positioning but awareness is low. <strong>Est. $2.1B addressable market by 2026.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🏢 "M&A Integration Sprint"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Companies acquiring other companies need to unify network access within 90-day regulatory windows. SASE becomes the fastest path to standardize security posture. Prisma SD-WAN + Prisma Access combo is the strongest play here. <strong>Avg. deal size 3.2× larger than standard.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"When the MOVEit breach hit, my CEO called me at 7am asking if we were exposed. I had budget approval for SASE by Thursday. The whole evaluation took four weeks."<div class="v-meta">— CISO, Mid-Market Insurance, Post-Breach Trigger</div></div>
+      <div class="verbatim">"Half my engineering team is piping code through ChatGPT and I have zero visibility into what data is leaving. That's what got SASE on our roadmap — it wasn't performance, it was shadow AI."<div class="v-meta">— VP Security, Series D Startup, AI Policy Gap Trigger</div></div>
+      <div class="verbatim">"We acquired two companies last year. Trying to get 4,000 new employees onto our VPN within the regulatory window was impossible. Prisma Access solved it in three weeks."<div class="v-meta">— Director IT, Enterprise Pharma, M&A Trigger</div></div>
+      <div class="verbatim">"The honest truth? Our Zscaler contract was renewing and they wanted a 28% price increase. That's what actually triggered the evaluation. Prisma came in 15% cheaper with better SD-WAN."<div class="v-meta">— Network Director, Retail Enterprise, Renewal Trigger</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: NEXT-GEN IT BUYER (MILLENNIAL CISO)
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Millennial CISO & Next-Gen IT Buyer</h2>
+        <div class="study-tag">Emerging Buyer Preference Architecture · n=318 · Ages 28–42</div>
+      </div>
+    </div>
+    <p class="study-intro">Mobile-first conversational interviews with the emerging generation of IT leaders — first-time CISOs, senior security engineers, and cloud architects who will control 65% of enterprise security budgets by 2027. These buyers evaluate differently: peer communities, hands-on POCs, and technical content outweigh analyst reports and sales decks.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">73%</div><div class="lbl">Discover via Peers/Community</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">52%</div><div class="lbl">Distrust Analyst Quadrants</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Vendor Discovery Channels — Next-Gen Buyers</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Evaluation Criteria Importance vs. Palo Alto Strength</div>
+        <div class="chart-wrap"><canvas id="c4_criteria"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Next-Gen Buyer Vendor Affinity Index (SASE)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">Cloudflare</span><div class="bar-track"><div class="bar-fill" style="width:79%;background:var(--teal);">79</div></div></div>
+          <div class="bar-item"><span class="bar-label">Zscaler</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--teal);">74</div></div></div>
+          <div class="bar-item"><span class="bar-label">Palo Alto Networks</span><div class="bar-track"><div class="bar-fill" style="width:71%;background:var(--mars-blue);">71</div></div></div>
+          <div class="bar-item"><span class="bar-label">Netskope</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:var(--mars-blue);">66</div></div></div>
+          <div class="bar-item"><span class="bar-label">Cato Networks</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--text2);">58</div></div></div>
+          <div class="bar-item"><span class="bar-label">Fortinet</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--text2);">43</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Next-Gen Buyers Say About Palo Alto Networks</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Enterprise-Grade</span>
+          <span class="seg-tag">Trusted Brand</span>
+          <span class="seg-tag">Strong Platform</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Complex Pricing</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Legacy Perception</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"Palo Alto is the gold standard for firewalls but when I think SASE, Zscaler comes to mind first. Prisma Access feels like an add-on, even though I know it's not."<div class="v-meta">— Security Engineer, 34, Cloud-Native SaaS</div></div>
+        <div class="verbatim">"Cloudflare's developer docs are incredible. Palo Alto's docs feel like they were written for someone else's generation. That matters more than you think."<div class="v-meta">— Cloud Architect, 31, Series C Fintech</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: PLATFORMIZATION PERCEPTION
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🏗️</div>
+      <div>
+        <h2>Platformization & Consolidation Readiness</h2>
+        <div class="study-tag">Strategic Category Deep Dive · n=456 · 4 Buyer Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">Palo Alto Networks' platformization strategy is a central thesis — consolidating network security, cloud security, and SecOps into a unified platform. But how do buyers actually feel about vendor consolidation? We explored willingness to consolidate, perceived risks, and which vendor combinations they'd trust. Four distinct buyer archetypes emerged.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Buyer Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">68%</div><div class="lbl">Open to Consolidation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">#1</div><div class="lbl">PANW Platform Trust Rank</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Platform Vendor Trust Ranking — Consolidation</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Consolidation Buyer Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🏆 Platform Believers (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Already consolidating. Believe single-vendor reduces risk and cost. Palo Alto Networks is their #1 choice. Need proof of cross-pillar integration working in production.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚖️ Cautious Consolidators (37%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Want to consolidate but fear vendor lock-in and single points of failure. Need phased migration paths and contractual flexibility. Will consolidate 2–3 pillars, not all.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">🧩 Best-of-Breed Loyalists (21%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Philosophically opposed to single-vendor. Believe specialized tools outperform platforms. Over-index in highly regulated industries. Hard to convert but can be won on specific pillars.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">😵 Overwhelmed & Paralyzed (11%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Know they need to consolidate, can't get internal alignment. Running 8+ security vendors. Decision fatigue is real. Need consultative selling, not product pitches.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consolidation Concern Scatter -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Consolidation Concerns — Importance vs. Current Confidence in Palo Alto</div>
+      <div class="chart-wrap"><canvas id="c5_scatter"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We went from 11 security vendors to 4 with Palo Alto at the center. Our SOC team went from drowning in alerts to actually doing threat hunting. That's the platformization story worth telling."<div class="v-meta">— CISO, Enterprise Logistics, Platform Believer</div></div>
+      <div class="verbatim">"I love the idea of one pane of glass. But the last time I trusted a single vendor for everything, they acquired a product, renamed it, and killed the roadmap in 18 months."<div class="v-meta">— VP Security, Mid-Market SaaS, Cautious Consolidator</div></div>
+      <div class="verbatim">"CrowdStrike for endpoint, Zscaler for web, Palo Alto for firewall — each one is best at their thing. Why would I give that up for a platform discount?"<div class="v-meta">— Security Architect, Financial Services, Best-of-Breed Loyalist</div></div>
+      <div class="verbatim">"We have 14 security tools and nobody knows which one to check when something happens. I don't care who we consolidate onto, I just need fewer dashboards and fewer vendors to call."<div class="v-meta">— IT Director, Mid-Market Healthcare, Overwhelmed & Paralyzed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Palo Alto Networks</div>
+    <p class="s-desc">We recommend starting with a Prisma SASE messaging test or competitive perception tracker — then expanding into buyer journey and platformization research.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: MESSAGING CONCEPT TEST ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Single-Vendor SASE"', 'Concept B\n"AI-Powered Zero Trust"', 'Concept C\n"Secure AI Transform"', 'Concept D\n"Platform Consolidation"'],
+    datasets: [
+      {label:'Resonance', data:[81,68,59,73], backgroundColor:COLORS.blue},
+      {label:'Credibility', data:[76,62,54,71], backgroundColor:COLORS.teal},
+      {label:'Differentiation', data:[74,48,52,67], backgroundColor:COLORS.gold},
+      {label:'Demo Intent', data:[78,57,51,69], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely request demo','Probably request demo','Might consider','Probably not','Definitely not'],
+    datasets: [
+      {label:'Concept A', data:[31,42,17,7,3], backgroundColor:COLORS.blue},
+      {label:'Concept B', data:[16,37,28,14,5], backgroundColor:COLORS.teal},
+      {label:'Concept D', data:[24,39,21,11,5], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"Palo Alto Networks", x:68, y:28, size:44, color:COLORS.blue},
+  {name:"Zscaler", x:58, y:24, size:40, color:COLORS.gold},
+  {name:"Netskope", x:52, y:36, size:32, color:COLORS.teal},
+  {name:"Fortinet", x:62, y:58, size:36, color:COLORS.coral},
+  {name:"Cisco", x:70, y:50, size:38, color:COLORS.text2},
+  {name:"Cloudflare", x:45, y:32, size:30, color:COLORS.violet},
+  {name:"Cato Networks", x:40, y:48, size:26, color:COLORS.deep},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Trust', 'Innovation', 'Ease of Use', 'Support Quality', 'Value for Money', 'Thought Leadership'],
+    datasets: [
+      {label:"Palo Alto Networks", data:[86,78,61,72,58,83], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Zscaler", data:[79,82,74,64,62,76], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+      {label:"Netskope", data:[68,71,78,69,67,58], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025'],
+    datasets: [
+      {label:"Palo Alto Networks", data:[100,103,106,110,114], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Zscaler", data:[100,102,105,107,109], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"Netskope", data:[100,104,108,111,113], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Fortinet", data:[100,99,97,94,91], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+      {label:"Cloudflare", data:[100,106,112,118,124], borderColor:COLORS.violet, backgroundColor:COLORS.violet, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:85,max:130,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: PURCHASE TRIGGER HEATMAP ═══
+const heatData = {
+  rows: ['Contract renewal','Security incident/breach','Cloud migration','M&A integration','Remote workforce expansion','Compliance mandate','AI/shadow AI policy','Budget cycle timing'],
+  cols: ['CISO','VP Infra','SecOps Lead','Net Arch','CIO','Procurement'],
+  vals: [
+    [82,71,42,65,78,88],
+    [91,58,83,47,72,35],
+    [64,82,38,78,71,42],
+    [56,74,28,62,83,68],
+    [73,81,52,71,65,38],
+    [85,48,62,35,76,55],
+    [78,42,71,55,68,22],
+    [45,52,38,32,81,92],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_triggers'), {
+  type: 'bar',
+  data: {
+    labels: ['Contract\nRenewal','Security\nIncident','Cloud\nMigration','Remote\nWorkforce','Compliance\nMandate','M&A\nIntegration','AI Policy\nGap','Budget\nCycle'],
+    datasets: [{
+      data: [84,78,73,71,68,56,52,45],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, COLORS.deep, '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:10}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: NEXT-GEN BUYER ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Peer Community (Reddit/Slack)','Hands-on POC','Industry Peer','Vendor Website','Analyst Report','Conference/Event','LinkedIn'],
+    datasets: [{
+      data: [28,22,18,13,8,7,4],
+      backgroundColor: [COLORS.deep, COLORS.teal, COLORS.coral, COLORS.gold, COLORS.blue, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_criteria'), {
+  type: 'bar',
+  data: {
+    labels: ['Ease of\nDeployment','API Quality\n& Docs','TCO\nTransparency','Integration\nEcosystem','Technical\nSupport','Brand\nReputation','AI/ML\nCapabilities'],
+    datasets: [
+      {label:'Importance to Buyer', data:[89,83,81,76,72,54,71], backgroundColor:COLORS.teal},
+      {label:'Palo Alto Perceived Strength', data:[58,47,52,78,68,86,73], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: PLATFORMIZATION ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'bar',
+  data: {
+    labels: ["Palo Alto Networks","Microsoft","Cisco","CrowdStrike","Zscaler","Fortinet","Google / Mandiant","IBM"],
+    datasets: [{
+      label:'Platform Trust Index',
+      data: [82,78,74,71,64,62,58,51],
+      backgroundColor: [COLORS.blue, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_scatter'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'Vendor lock-in risk', data:[{x:91,y:38}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Cross-pillar integration quality', data:[{x:87,y:62}], backgroundColor:COLORS.teal, pointRadius:13},
+      {label:'Migration complexity', data:[{x:84,y:34}], backgroundColor:COLORS.gold, pointRadius:12},
+      {label:'Single point of failure', data:[{x:82,y:31}], backgroundColor:COLORS.coral, pointRadius:12},
+      {label:'Contractual flexibility', data:[{x:78,y:45}], backgroundColor:COLORS.violet, pointRadius:11},
+      {label:'Long-term roadmap clarity', data:[{x:74,y:58}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Support quality at scale', data:[{x:71,y:52}], backgroundColor:COLORS.deep, pointRadius:10},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Buyer →',font:{weight:'600'}},min:60,max:100},
+      y:{title:{display:true,text:'Confidence in Palo Alto →',font:{weight:'600'}},min:20,max:75}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Confidence ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
